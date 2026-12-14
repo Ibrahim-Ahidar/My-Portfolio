@@ -19,6 +19,11 @@ import syndexa2 from '../assets/projects/syndexa/2.png';
 import syndexa3 from '../assets/projects/syndexa/3.png';
 import syndexa4 from '../assets/projects/syndexa/4.png';
 import syndexa5 from '../assets/projects/syndexa/5.png';
+import pulse1 from '../assets/projects/pulse/1.png';
+import pulse2 from '../assets/projects/pulse/2.png';
+import chessreview1 from '../assets/projects/chess-review/1.png';
+import lockin1 from '../assets/projects/lock-in/1.png';
+import lockin2 from '../assets/projects/lock-in/2.png';
 
 import { FaHtml5, FaCss3Alt, FaJs, FaPhp, FaGitAlt, FaNodeJs, FaDatabase } from 'react-icons/fa';
 import { VscBeaker } from 'react-icons/vsc';
@@ -97,6 +102,39 @@ export const PROJECTS = [
   },
   {
     id: 2,
+    translationKey: 'pulse',
+    title: 'Pulse',
+    description:
+      'Username-first realtime chat — find people by username, conversations, groups, privacy settings, blocking, read receipts and online status on Next.js + Supabase.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'next-intl', 'Playwright'],
+    demoUrl: 'https://github.com/Ibrahim-Ahidar/the-Ring',
+    githubUrl: 'https://github.com/Ibrahim-Ahidar/the-Ring',
+    assets: [pulse1, pulse2],
+  },
+  {
+    id: 3,
+    translationKey: 'chessreview',
+    title: 'Chess Review',
+    description:
+      'Offline Chess.com-style game review — Stockfish WebAssembly in the browser, move classification, accuracy, eval graph, coach explanations and retry mode.',
+    stack: ['React', 'TypeScript', 'Vite', 'Stockfish WASM', 'IndexedDB'],
+    demoUrl: 'https://github.com/Ibrahim-Ahidar/chess-review-app',
+    githubUrl: 'https://github.com/Ibrahim-Ahidar/chess-review-app',
+    assets: [chessreview1],
+  },
+  {
+    id: 4,
+    translationKey: 'lockin',
+    title: 'Lock In',
+    description:
+      'Personal life planner — Next.js web app, Android app and a Claude coach connected over MCP, on a pnpm monorepo with Postgres.',
+    stack: ['Next.js', 'TypeScript', 'React Native', 'Drizzle', 'PostgreSQL'],
+    demoUrl: 'https://github.com/Ibrahim-Ahidar/lock-in',
+    githubUrl: 'https://github.com/Ibrahim-Ahidar/lock-in',
+    assets: [lockin1, lockin2],
+  },
+  {
+    id: 5,
     translationKey: 'handmade',
     title: 'HandeMade V2',
     description:
@@ -107,7 +145,7 @@ export const PROJECTS = [
     assets: [handmade1, handmade2, handmade3, handmade4, handmade5],
   },
   {
-    id: 3,
+    id: 6,
     translationKey: 'opticloud',
     title: 'OptiCloud',
     description:
@@ -118,7 +156,7 @@ export const PROJECTS = [
     assets: [optique1, optique2, optique3, optique4],
   },
   {
-    id: 4,
+    id: 7,
     translationKey: 'clipcuter',
     title: 'Clip-Cuter',
     description:
@@ -129,7 +167,7 @@ export const PROJECTS = [
     assets: [clipcuter1],
   },
   {
-    id: 5,
+    id: 8,
     translationKey: 'connectfit',
     title: 'ConnectFit',
     description:
@@ -140,7 +178,7 @@ export const PROJECTS = [
     assets: [connectfit1, connectfit2, connectfit3],
   },
   {
-    id: 6,
+    id: 9,
     translationKey: 'nettocar',
     title: 'NettoCar',
     description:

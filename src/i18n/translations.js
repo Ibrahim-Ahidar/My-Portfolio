@@ -63,6 +63,21 @@ export const translations = {
         description:
           'Live trilingual condo management SaaS (FR/EN/AR) — residences, contributions, payments & PDF receipts with RBAC on Next.js + Supabase.',
       },
+      pulse: {
+        title: 'Pulse',
+        description:
+          'Username-first realtime chat — find people by username, conversations, groups, privacy settings, blocking, read receipts and online status on Next.js + Supabase.',
+      },
+      chessreview: {
+        title: 'Chess Review',
+        description:
+          'Offline Chess.com-style game review — Stockfish WebAssembly in the browser, move classification, accuracy, eval graph, coach explanations and retry mode.',
+      },
+      lockin: {
+        title: 'Lock In',
+        description:
+          'Personal life planner — Next.js web app, Android app and a Claude coach connected over MCP, on a pnpm monorepo with Postgres.',
+      },
       handmade: {
         title: 'HandeMade V2',
         description:
@@ -176,6 +191,21 @@ export const translations = {
         description:
           'SaaS de gestion de copropriété trilingue (FR/EN/AR) — résidences, cotisations, paiements et reçus PDF avec RBAC sur Next.js + Supabase.',
       },
+      pulse: {
+        title: 'Pulse',
+        description:
+          'Chat temps réel centré sur le pseudo — recherche par nom d\'utilisateur, conversations, groupes, confidentialité, blocage, accusés de lecture et statut en ligne sur Next.js + Supabase.',
+      },
+      chessreview: {
+        title: 'Chess Review',
+        description:
+          'Analyse de parties façon Chess.com, hors ligne — Stockfish WebAssembly dans le navigateur, classification des coups, précision, courbe d\'évaluation, explications du coach et mode réessai.',
+      },
+      lockin: {
+        title: 'Lock In',
+        description:
+          'Planificateur de vie personnel — application web Next.js, application Android et coach Claude connecté via MCP, sur un monorepo pnpm avec Postgres.',
+      },
       handmade: {
         title: 'HandeMade V2',
         description:
@@ -288,6 +318,21 @@ export const translations = {
         title: 'Syndixa',
         description:
           'SaaS trilingüe de gestión de comunidades (FR/EN/AR) — residencias, cuotas, pagos y recibos PDF con RBAC en Next.js + Supabase.',
+      },
+      pulse: {
+        title: 'Pulse',
+        description:
+          'Chat en tiempo real basado en el nombre de usuario — búsqueda por usuario, conversaciones, grupos, privacidad, bloqueo, confirmaciones de lectura y estado en línea con Next.js + Supabase.',
+      },
+      chessreview: {
+        title: 'Chess Review',
+        description:
+          'Análisis de partidas al estilo Chess.com, sin conexión — Stockfish WebAssembly en el navegador, clasificación de jugadas, precisión, gráfico de evaluación, explicaciones del coach y modo reintento.',
+      },
+      lockin: {
+        title: 'Lock In',
+        description:
+          'Planificador de vida personal — app web Next.js, app Android y un coach Claude conectado por MCP, sobre un monorepo pnpm con Postgres.',
       },
       handmade: {
         title: 'HandeMade V2',
