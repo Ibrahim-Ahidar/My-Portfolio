@@ -22,6 +22,7 @@ import syndexa5 from '../assets/projects/syndexa/5.png';
 import pulse1 from '../assets/projects/pulse/1.png';
 import pulse2 from '../assets/projects/pulse/2.png';
 import chessreview1 from '../assets/projects/chess-review/1.png';
+import chessreview2 from '../assets/projects/chess-review/2.png';
 import lockin1 from '../assets/projects/lock-in/1.png';
 import lockin2 from '../assets/projects/lock-in/2.png';
 
@@ -105,9 +106,9 @@ export const PROJECTS = [
     translationKey: 'pulse',
     title: 'Pulse',
     description:
-      'Username-first realtime chat — find people by username, conversations, groups, privacy settings, blocking, read receipts and online status on Next.js + Supabase.',
+      'Realtime chat where you share a @username, never a phone number — you decide who can message you, with direct chats, groups, read receipts and blocking, in English, French and Arabic.',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'next-intl', 'Playwright'],
-    demoUrl: 'https://github.com/Ibrahim-Ahidar/the-Ring',
+    demoUrl: 'https://the-ring-five.vercel.app',
     githubUrl: 'https://github.com/Ibrahim-Ahidar/the-Ring',
     assets: [pulse1, pulse2],
   },
@@ -116,21 +117,20 @@ export const PROJECTS = [
     translationKey: 'chessreview',
     title: 'Chess Review',
     description:
-      'Offline Chess.com-style game review — Stockfish WebAssembly in the browser, move classification, accuracy, eval graph, coach explanations and retry mode.',
+      'Turns the mistakes from my own past matches into puzzles — each one starts from the exact position where I went wrong and asks for the better move. Built on a full Stockfish game review with move classification, accuracy and coach explanations.',
     stack: ['React', 'TypeScript', 'Vite', 'Stockfish WASM', 'IndexedDB'],
-    demoUrl: 'https://github.com/Ibrahim-Ahidar/chess-review-app',
+    demoUrl: 'https://chess.ibrahimahidar.com',
     githubUrl: 'https://github.com/Ibrahim-Ahidar/chess-review-app',
-    assets: [chessreview1],
+    assets: [chessreview1, chessreview2],
   },
   {
     id: 4,
     translationKey: 'lockin',
     title: 'Lock In',
     description:
-      'Personal life planner — Next.js web app, Android app and a Claude coach connected over MCP, on a pnpm monorepo with Postgres.',
+      'Daily planner with a Claude AI coach that reads my day, sorts my inbox and writes tomorrow\'s plan, logging a reason for every change. A "minimum day" rule keeps the streak honest, on web and Android.',
     stack: ['Next.js', 'TypeScript', 'React Native', 'Drizzle', 'PostgreSQL'],
-    demoUrl: 'https://github.com/Ibrahim-Ahidar/lock-in',
-    githubUrl: 'https://github.com/Ibrahim-Ahidar/lock-in',
+    demoUrl: 'https://lockin.ibrahimahidar.com',
     assets: [lockin1, lockin2],
   },
   {

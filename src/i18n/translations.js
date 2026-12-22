@@ -66,17 +66,17 @@ export const translations = {
       pulse: {
         title: 'Pulse',
         description:
-          'Username-first realtime chat — find people by username, conversations, groups, privacy settings, blocking, read receipts and online status on Next.js + Supabase.',
+          'Realtime chat where you share a @username, never a phone number — you decide who can message you, with direct chats, groups, read receipts and blocking, in English, French and Arabic.',
       },
       chessreview: {
         title: 'Chess Review',
         description:
-          'Offline Chess.com-style game review — Stockfish WebAssembly in the browser, move classification, accuracy, eval graph, coach explanations and retry mode.',
+          'Turns the mistakes from my own past matches into puzzles — each one starts from the exact position where I went wrong and asks for the better move. Built on a full Stockfish game review with move classification, accuracy and coach explanations.',
       },
       lockin: {
         title: 'Lock In',
         description:
-          'Personal life planner — Next.js web app, Android app and a Claude coach connected over MCP, on a pnpm monorepo with Postgres.',
+          'Daily planner with a Claude AI coach that reads my day, sorts my inbox and writes tomorrow\'s plan, logging a reason for every change. A "minimum day" rule keeps the streak honest, on web and Android.',
       },
       handmade: {
         title: 'HandeMade V2',
@@ -194,17 +194,17 @@ export const translations = {
       pulse: {
         title: 'Pulse',
         description:
-          'Chat temps réel centré sur le pseudo — recherche par nom d\'utilisateur, conversations, groupes, confidentialité, blocage, accusés de lecture et statut en ligne sur Next.js + Supabase.',
+          'Chat temps réel où l\'on partage un @pseudo, jamais un numéro de téléphone — vous décidez qui peut vous écrire, avec conversations, groupes, accusés de lecture et blocage, en français, anglais et arabe.',
       },
       chessreview: {
         title: 'Chess Review',
         description:
-          'Analyse de parties façon Chess.com, hors ligne — Stockfish WebAssembly dans le navigateur, classification des coups, précision, courbe d\'évaluation, explications du coach et mode réessai.',
+          'Transforme les erreurs de mes propres parties en puzzles — chacun repart de la position exacte où je me suis trompé et demande le meilleur coup. Le tout sur une analyse Stockfish complète : classification des coups, précision et explications du coach.',
       },
       lockin: {
         title: 'Lock In',
         description:
-          'Planificateur de vie personnel — application web Next.js, application Android et coach Claude connecté via MCP, sur un monorepo pnpm avec Postgres.',
+          'Planificateur quotidien avec un coach IA Claude qui lit ma journée, trie ma boîte de réception et écrit le plan du lendemain, en notant la raison de chaque changement. Une règle de « journée minimum » garde la série honnête, sur web et Android.',
       },
       handmade: {
         title: 'HandeMade V2',
