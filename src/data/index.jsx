@@ -123,7 +123,6 @@ export const PROJECTS = [
       'Turns the mistakes from my own past matches into puzzles — each one starts from the exact position where I went wrong and asks for the better move. Built on a full Stockfish game review with move classification, accuracy and coach explanations.',
     stack: ['React', 'TypeScript', 'Vite', 'Stockfish WASM', 'IndexedDB'],
     demoUrl: 'https://chess.ibrahimahidar.com',
-    githubUrl: 'https://github.com/Ibrahim-Ahidar/chess-review-app',
     assets: [chessreview1, chessreview2, chessreview3, chessreview4, chessreview5],
   },
   {
