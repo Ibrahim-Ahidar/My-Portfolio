@@ -23,6 +23,9 @@ import pulse1 from '../assets/projects/pulse/1.png';
 import pulse2 from '../assets/projects/pulse/2.png';
 import chessreview1 from '../assets/projects/chess-review/1.png';
 import chessreview2 from '../assets/projects/chess-review/2.png';
+import chessreview3 from '../assets/projects/chess-review/3.png';
+import chessreview4 from '../assets/projects/chess-review/4.png';
+import chessreview5 from '../assets/projects/chess-review/5.png';
 import lockin1 from '../assets/projects/lock-in/1.png';
 import lockin2 from '../assets/projects/lock-in/2.png';
 
@@ -121,7 +124,7 @@ export const PROJECTS = [
     stack: ['React', 'TypeScript', 'Vite', 'Stockfish WASM', 'IndexedDB'],
     demoUrl: 'https://chess.ibrahimahidar.com',
     githubUrl: 'https://github.com/Ibrahim-Ahidar/chess-review-app',
-    assets: [chessreview1, chessreview2],
+    assets: [chessreview1, chessreview2, chessreview3, chessreview4, chessreview5],
   },
   {
     id: 4,
