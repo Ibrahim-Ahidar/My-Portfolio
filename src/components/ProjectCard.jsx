@@ -1,28 +1,7 @@
-import { useState } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination } from 'swiper/modules';
 import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
-import 'swiper/css';
-import 'swiper/css/pagination';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useReveal } from '../hooks/useReveal';
-
-const ImageWithSkeleton = ({ src, alt }) => {
-  const [loaded, setLoaded] = useState(false);
-  return (
-    <div className="project-image-wrap">
-      {!loaded && <div className="skeleton-loader" aria-hidden="true" />}
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        onLoad={() => setLoaded(true)}
-        className={loaded ? 'is-loaded' : ''}
-      />
-    </div>
-  );
-};
+import ProjectMedia from './ProjectMedia.jsx';
 
 const ProjectCard = ({ project, index }) => {
   const isReversed = index % 2 !== 0;
@@ -40,8 +19,6 @@ const ProjectCard = ({ project, index }) => {
     : project.githubUrl
       ? project.githubUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
       : 'project';
-
-  const hasMultiple = (project.assets?.length || 0) > 1;
 
   return (
     <div
@@ -94,31 +71,7 @@ const ProjectCard = ({ project, index }) => {
           </div>
         </div>
 
-        <div className="project-media">
-          {project.assets?.length > 0 && (
-            <Swiper
-              spaceBetween={0}
-              slidesPerView={1}
-              autoplay={
-                hasMultiple
-                  ? { delay: 3500, disableOnInteraction: false }
-                  : false
-              }
-              loop={hasMultiple}
-              modules={[Autoplay, Pagination]}
-              pagination={hasMultiple ? { clickable: true } : false}
-              className="project-slider"
-              observer
-              observeParents
-            >
-              {project.assets.map((img, i) => (
-                <SwiperSlide key={`${project.id}-${i}`}>
-                  <ImageWithSkeleton src={img} alt={`${title} ${i + 1}`} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          )}
-        </div>
+        <ProjectMedia id={project.id} images={project.assets || []} title={title} />
       </div>
     </div>
   );

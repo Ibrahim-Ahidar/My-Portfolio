@@ -190,6 +190,11 @@
       align-items: flex-end;
       justify-content: center;
 
+      // <picture> must not become the flex item instead of the portrait.
+      picture {
+        display: contents;
+      }
+
       &::before {
         content: '';
         position: absolute;

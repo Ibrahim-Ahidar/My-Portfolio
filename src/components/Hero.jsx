@@ -5,7 +5,12 @@ import { useLanguage } from '../i18n/LanguageContext';
 // Add an 'es' entry here once the Spanish CV exists; other languages fall back to English.
 // Served from public/cv at stable URLs.
 const CVS = { en: '/cv/Ibrahim_Ahidar_CV_EN.pdf', fr: '/cv/Ibrahim_Ahidar_CV_FR.pdf' };
-import profileImg from '../assets/profile.png';
+import profile380 from '../assets/profile-380.webp';
+import profile760 from '../assets/profile-760.webp';
+
+// The portrait is hidden at this width, so give it nothing to download
+const BLANK_IMAGE =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 const Hero = () => {
   const { t, language } = useLanguage();
@@ -64,14 +69,19 @@ const Hero = () => {
 
         <div className="hero-image">
           <div className="img-box">
-            <img
-              src={profileImg}
-              alt={PROFILE.name}
-              width={420}
-              height={520}
-              decoding="async"
-              fetchPriority="high"
-            />
+            <picture>
+              <source media="(max-width: 900px)" srcSet={BLANK_IMAGE} />
+              <img
+                alt={PROFILE.name}
+                width={420}
+                height={520}
+                decoding="async"
+                fetchpriority="high"
+                sizes="380px"
+                srcSet={`${profile380} 380w, ${profile760} 760w`}
+                src={profile380}
+              />
+            </picture>
           </div>
         </div>
       </div>

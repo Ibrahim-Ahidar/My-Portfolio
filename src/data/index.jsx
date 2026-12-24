@@ -1,35 +1,3 @@
-import handmade1 from '../assets/projects/hande-made/1.png';
-import handmade2 from '../assets/projects/hande-made/2.png';
-import handmade3 from '../assets/projects/hande-made/3.png';
-import handmade4 from '../assets/projects/hande-made/4.png';
-import handmade5 from '../assets/projects/hande-made/5.png';
-import clipcuter1 from '../assets/projects/clip-cuter/1.png';
-import optique1 from '../assets/projects/optique-management/1.png';
-import optique2 from '../assets/projects/optique-management/2.png';
-import optique3 from '../assets/projects/optique-management/3.png';
-import optique4 from '../assets/projects/optique-management/4.png';
-import connectfit1 from '../assets/projects/connect-fit/1.png';
-import connectfit2 from '../assets/projects/connect-fit/2.png';
-import connectfit3 from '../assets/projects/connect-fit/3.png';
-import nettocar1 from '../assets/projects/nettocar/1.png';
-import nettocar2 from '../assets/projects/nettocar/2.png';
-import nettocar3 from '../assets/projects/nettocar/3.png';
-import syndexa1 from '../assets/projects/syndexa/1.png';
-import syndexa2 from '../assets/projects/syndexa/2.png';
-import syndexa3 from '../assets/projects/syndexa/3.png';
-import syndexa4 from '../assets/projects/syndexa/4.png';
-import syndexa5 from '../assets/projects/syndexa/5.png';
-import pulse1 from '../assets/projects/pulse/1.png';
-import pulse2 from '../assets/projects/pulse/2.png';
-import chessreview1 from '../assets/projects/chess-review/1.png';
-import chessreview2 from '../assets/projects/chess-review/2.png';
-import chessreview3 from '../assets/projects/chess-review/3.png';
-import chessreview4 from '../assets/projects/chess-review/4.png';
-import chessreview5 from '../assets/projects/chess-review/5.png';
-import lockin1 from '../assets/projects/lock-in/1.png';
-import lockin2 from '../assets/projects/lock-in/2.png';
-import lockin3 from '../assets/projects/lock-in/3.png';
-
 import { FaHtml5, FaCss3Alt, FaJs, FaPhp, FaGitAlt, FaNodeJs, FaDatabase } from 'react-icons/fa';
 import { VscBeaker } from 'react-icons/vsc';
 import {
@@ -51,6 +19,16 @@ import {
   SiVercel,
   SiNextdotjs,
 } from 'react-icons/si';
+
+const files = import.meta.glob('../assets/projects/*/*.webp', { eager: true, import: 'default' });
+
+/** Screenshots 1.webp, 2.webp, … of one folder, given each native [width, height] */
+const shots = (folder, sizes) =>
+  sizes.map(([width, height], i) => {
+    const path = `../assets/projects/${folder}/${i + 1}`;
+    const src = files[`${path}.webp`];
+    return { src, srcSet: `${files[`${path}-800.webp`]} 800w, ${src} ${width}w`, width, height };
+  });
 
 export const PROFILE = {
   name: 'Ibrahim AHIDAR',
@@ -103,7 +81,7 @@ export const PROJECTS = [
       'Live trilingual condo management SaaS (FR/EN/AR) — residences, contributions, payments & PDF receipts with RBAC on Next.js + Supabase.',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'PostgreSQL'],
     demoUrl: 'https://syndexa.vercel.app',
-    assets: [syndexa1, syndexa2, syndexa3, syndexa4, syndexa5],
+    assets: shots('syndexa', [[1024, 491], [1024, 491], [1024, 493], [1024, 494], [1024, 491]]),
   },
   {
     id: 2,
@@ -114,7 +92,7 @@ export const PROJECTS = [
     stack: ['Next.js', 'TypeScript', 'Supabase', 'next-intl', 'Playwright'],
     demoUrl: 'https://the-ring-five.vercel.app',
     githubUrl: 'https://github.com/Ibrahim-Ahidar/the-Ring',
-    assets: [pulse1, pulse2],
+    assets: shots('pulse', [[1600, 772], [1600, 768]]),
   },
   {
     id: 3,
@@ -124,7 +102,7 @@ export const PROJECTS = [
       'Turns the mistakes from my own past matches into puzzles — each one starts from the exact position where I went wrong and asks for the better move. Built on a full Stockfish game review with move classification, accuracy and coach explanations.',
     stack: ['React', 'TypeScript', 'Vite', 'Stockfish WASM', 'IndexedDB'],
     demoUrl: 'https://chess.ibrahimahidar.com',
-    assets: [chessreview1, chessreview2, chessreview3, chessreview4, chessreview5],
+    assets: shots('chess-review', [[1600, 762], [1600, 771], [1600, 773], [1600, 769], [1600, 771]]),
   },
   {
     id: 4,
@@ -134,7 +112,7 @@ export const PROJECTS = [
       'Daily planner with a Claude AI coach that reads my day, sorts my inbox and writes tomorrow\'s plan, logging a reason for every change. A "minimum day" rule keeps the streak honest, on web and Android.',
     stack: ['Next.js', 'TypeScript', 'React Native', 'Drizzle', 'PostgreSQL'],
     demoUrl: 'https://lockin.ibrahimahidar.com',
-    assets: [lockin1, lockin2, lockin3],
+    assets: shots('lock-in', [[1600, 768], [1600, 765], [1600, 767]]),
   },
   {
     id: 5,
@@ -145,7 +123,7 @@ export const PROJECTS = [
     stack: ['React', 'Node.js', 'MongoDB', 'JWT', 'Tailwind CSS'],
     demoUrl: 'https://hande-made-v2.vercel.app/',
     githubUrl: 'https://github.com/Ibrahim-Ahidar/HandeMade-V2-client',
-    assets: [handmade1, handmade2, handmade3, handmade4, handmade5],
+    assets: shots('hande-made', [[1600, 734], [1600, 729], [1600, 746], [1600, 732], [1600, 732]]),
   },
   {
     id: 6,
@@ -156,7 +134,7 @@ export const PROJECTS = [
     stack: ['React', 'Node.js', 'PostgreSQL', 'Supabase', 'MUI'],
     demoUrl: 'https://opti-cloud.vercel.app/',
     githubUrl: 'https://github.com/Ibrahim-Ahidar/OptiCloud-clients',
-    assets: [optique1, optique2, optique3, optique4],
+    assets: shots('optique-management', [[1600, 738], [1600, 744], [1600, 734], [1600, 856]]),
   },
   {
     id: 7,
@@ -167,7 +145,7 @@ export const PROJECTS = [
     stack: ['TypeScript', 'React', 'Node.js', 'Whisper', 'FFmpeg'],
     demoUrl: 'https://github.com/Ibrahim-Ahidar/Clip-Cuter',
     githubUrl: 'https://github.com/Ibrahim-Ahidar/Clip-Cuter',
-    assets: [clipcuter1],
+    assets: shots('clip-cuter', [[1600, 732]]),
   },
   {
     id: 8,
@@ -178,7 +156,7 @@ export const PROJECTS = [
     stack: ['HTML', 'CSS', 'JavaScript'],
     demoUrl: 'https://ibrahim-ahidar.github.io/ConnectFit/',
     githubUrl: 'https://github.com/Ibrahim-Ahidar/ConnectFit',
-    assets: [connectfit1, connectfit2, connectfit3],
+    assets: shots('connect-fit', [[1600, 732], [1600, 729], [1600, 725]]),
   },
   {
     id: 9,
@@ -188,6 +166,6 @@ export const PROJECTS = [
       'Desktop ops app for car wash / garage businesses — clients, vehicles, services, stock, and agencies in VB.NET WinForms + Access.',
     stack: ['VB.NET', 'WinForms', 'Access'],
     githubUrl: 'https://github.com/Ibrahim-Ahidar/NettoCar',
-    assets: [nettocar1, nettocar2, nettocar3],
+    assets: shots('nettocar', [[1600, 859], [1600, 855], [1600, 857]]),
   },
 ];
