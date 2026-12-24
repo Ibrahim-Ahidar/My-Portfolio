@@ -38,7 +38,11 @@
       color: var(--color-text-secondary);
       font-weight: 600;
       font-size: 0.875rem;
-      transition: all var(--transition-fast);
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        outline var(--transition-fast),
+        outline-offset var(--transition-fast);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
