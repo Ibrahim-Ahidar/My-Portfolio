@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import '../styles/techstack.scss';
 import { TECH_STACK } from '../data/index.jsx';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -10,21 +11,18 @@ const MOBILE_SKILL_LIMIT = 6; // 2x3
 const TechStack = () => {
   const [activeCategory, setActiveCategory] = useState('all');
   const [expanded, setExpanded] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const { t } = useLanguage();
 
   const categories = ['all', 'frontend', 'backend', 'database', 'tools'];
 
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 900px)');
-    const update = () => {
-      setIsMobile(mq.matches);
-      if (!mq.matches) setExpanded(false);
-    };
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+  const isMobile = useMediaQuery('(max-width: 900px)');
+  const [wasMobile, setWasMobile] = useState(false);
+
+  // Switching to desktop collapses the grid
+  if (wasMobile !== isMobile) {
+    setWasMobile(isMobile);
+    if (!isMobile) setExpanded(false);
+  }
 
   const filteredStack = useMemo(
     () =>

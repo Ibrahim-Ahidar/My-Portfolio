@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import '../styles/projects.scss';
 import { PROJECTS } from '../data/index.jsx';
 import ProjectCard from './ProjectCard.jsx';
@@ -10,22 +11,17 @@ const DESKTOP_PROJECT_LIMIT = 3;
 
 const Projects = () => {
   const { t } = useLanguage();
-  const [visibleCount, setVisibleCount] = useState(DESKTOP_PROJECT_LIMIT);
-  const [isMobile, setIsMobile] = useState(false);
-
+  const isMobile = useMediaQuery('(max-width: 900px)');
   const pageSize = isMobile ? MOBILE_PROJECT_LIMIT : DESKTOP_PROJECT_LIMIT;
 
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 900px)');
-    const update = () => {
-      const mobile = mq.matches;
-      setIsMobile(mobile);
-      setVisibleCount(mobile ? MOBILE_PROJECT_LIMIT : DESKTOP_PROJECT_LIMIT);
-    };
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+  const [visibleCount, setVisibleCount] = useState(DESKTOP_PROJECT_LIMIT);
+  const [countedForMobile, setCountedForMobile] = useState(false);
+
+  // Crossing the breakpoint goes back to the first page
+  if (countedForMobile !== isMobile) {
+    setCountedForMobile(isMobile);
+    setVisibleCount(pageSize);
+  }
 
   const visibleProjects = PROJECTS.slice(0, visibleCount);
   const hasMore = visibleCount < PROJECTS.length;

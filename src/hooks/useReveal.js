@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useMediaQuery } from './useMediaQuery';
 
 /**
  * Adds a `.is-visible` class when the element enters the viewport once.
@@ -6,10 +7,9 @@ import { useEffect, useRef, useState } from 'react';
  */
 export function useReveal() {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const [seen, setSeen] = useState(false);
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const visible = seen || reducedMotion;
 
   useEffect(() => {
     if (visible) return undefined;
@@ -20,7 +20,7 @@ export function useReveal() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          setSeen(true);
           observer.disconnect();
         }
       },

@@ -22,20 +22,25 @@ const Navbar = () => {
 
   useEffect(() => {
     let ticking = false;
+    // Layout is measured only when it can have changed, not on every scroll frame
+    let sections = [];
+    let docHeight = 0;
 
-    const getActiveSection = () => {
-      const sections = SECTION_IDS.map((id) => {
+    const measure = () => {
+      sections = SECTION_IDS.map((id) => {
         const el = document.getElementById(id);
         if (!el) return null;
         const top = el.getBoundingClientRect().top + window.scrollY;
         const bottom = top + el.offsetHeight;
         return { id, top, bottom };
       }).filter(Boolean);
+      docHeight = document.documentElement.scrollHeight;
+    };
 
+    const getActiveSection = () => {
       if (!sections.length) return 'hero';
 
       const scrollBottom = window.scrollY + window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
 
       if (scrollBottom >= docHeight - 4) {
         return sections[sections.length - 1].id;
@@ -56,7 +61,7 @@ const Navbar = () => {
       return current;
     };
 
-    const onScrollOrResize = () => {
+    const onScroll = () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
@@ -65,12 +70,22 @@ const Navbar = () => {
       });
     };
 
-    onScrollOrResize();
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize);
+    const onLayoutChange = () => {
+      measure();
+      onScroll();
+    };
+
+    // Catches content that changes height: show more, filters, language, images
+    const observer = new ResizeObserver(onLayoutChange);
+    observer.observe(document.body);
+
+    onLayoutChange();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onLayoutChange);
     return () => {
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onLayoutChange);
     };
   }, []);
 
@@ -160,7 +175,9 @@ const Navbar = () => {
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
           >
-            {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+            {/* CSS picks one from data-theme, so the prerendered icon is never wrong */}
+            <FaSun className="theme-icon-sun" aria-hidden="true" />
+            <FaMoon className="theme-icon-moon" aria-hidden="true" />
           </button>
 
           <div className={`language-switcher ${showLangMenu ? 'open' : ''}`}>
@@ -169,7 +186,7 @@ const Navbar = () => {
               className="lang-btn"
               onClick={() => setShowLangMenu(!showLangMenu)}
               title="Change language"
-              aria-label={`Language: ${currentLang.name}. Change language`}
+              aria-label={`Lang ${currentLang.short}: ${currentLang.name}. Change language`}
               aria-expanded={showLangMenu}
               aria-haspopup="listbox"
             >
