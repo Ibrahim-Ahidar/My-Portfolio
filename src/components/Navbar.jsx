@@ -194,7 +194,7 @@ const Navbar = () => {
                 <FaGlobe />
               </span>
               <span className="lang-meta">
-                <span className="lang-label">Lang</span>
+                <span className="lang-label">Lang</span>{' '}
                 <span className="lang-code">{currentLang.short}</span>
               </span>
               <FaChevronDown className="lang-chevron" aria-hidden="true" />
