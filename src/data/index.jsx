@@ -28,6 +28,7 @@ import chessreview4 from '../assets/projects/chess-review/4.png';
 import chessreview5 from '../assets/projects/chess-review/5.png';
 import lockin1 from '../assets/projects/lock-in/1.png';
 import lockin2 from '../assets/projects/lock-in/2.png';
+import lockin3 from '../assets/projects/lock-in/3.png';
 
 import { FaHtml5, FaCss3Alt, FaJs, FaPhp, FaGitAlt, FaNodeJs, FaDatabase } from 'react-icons/fa';
 import { VscBeaker } from 'react-icons/vsc';
@@ -133,7 +134,7 @@ export const PROJECTS = [
       'Daily planner with a Claude AI coach that reads my day, sorts my inbox and writes tomorrow\'s plan, logging a reason for every change. A "minimum day" rule keeps the streak honest, on web and Android.',
     stack: ['Next.js', 'TypeScript', 'React Native', 'Drizzle', 'PostgreSQL'],
     demoUrl: 'https://lockin.ibrahimahidar.com',
-    assets: [lockin1, lockin2],
+    assets: [lockin1, lockin2, lockin3],
   },
   {
     id: 5,
